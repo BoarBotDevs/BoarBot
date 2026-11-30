@@ -190,7 +190,7 @@
     "name": "Celesticon",
     "emoji": "<:truth:1275180802799308912>",
     "weight": 1,
-    "targetWeight": 100,
+    "targetWeight": 300,
     "blessingMidpoint": 100000,
     "hidden": true,
     "researcherNeed": true,
