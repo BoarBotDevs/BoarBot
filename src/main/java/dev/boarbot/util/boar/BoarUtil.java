@@ -66,71 +66,26 @@ public final class BoarUtil implements Configured {
     public static List<String> getRandBoarIDs(long blessings, boolean isSkyblockGuild) {
         List<String> boarsObtained = new ArrayList<>();
 
-        Map<String, Double> weights = new HashMap<>();
-        double maxWeight = 0;
+        Map<String, Double> rarityWeights = new HashMap<>();
         double totalWeight = 0;
-
-        double newMaxWeight = 0;
-        String newMaxWeightKey = "";
-
-        int rarityIncreaseConst = NUMS.getRarityIncreaseConst();
 
         for (String rarityKey : RARITIES.keySet()) {
             double weight = RARITIES.get(rarityKey).getWeight();
+            double targetWeight = RARITIES.get(rarityKey).getTargetWeight();
+            long blessingMidpoint = RARITIES.get(rarityKey).getBlessingMidpoint();
 
-            maxWeight = Math.max(maxWeight, weight);
-            weights.put(rarityKey, RARITIES.get(rarityKey).getWeight());
-        }
-
-        for (String weightKey : weights.keySet()) {
-            double weight = weights.get(weightKey);
-
-            if ((TimeUtil.isHalloween() || TimeUtil.isChristmas()) && weightKey.equals("common")) {
+            if (BoarUtil.isRarityUnavailable(rarityKey, blessings)) {
                 weight = 0;
-                weights.put(weightKey, weight);
-            }
-
-            if (!TimeUtil.isHalloween() && weightKey.equals("halloween")) {
-                weight = 0;
-                weights.put(weightKey, weight);
-            }
-
-            if (!TimeUtil.isChristmas() && weightKey.equals("christmas")) {
-                weight = 0;
-                weights.put(weightKey, weight);
-            }
-
-            if (weight == 0) {
+                rarityWeights.put(rarityKey, weight);
                 continue;
             }
 
-            weight = weight * (
-                Math.atan((blessings * weight) / rarityIncreaseConst) * (maxWeight - weight) / weight + 1
-            );
-
-            if (weight > newMaxWeight) {
-                newMaxWeight = weight;
-                newMaxWeightKey = weightKey;
-            }
-
+            weight = BoarUtil.getAdjustedWeight(weight, targetWeight, blessingMidpoint, blessings);
             totalWeight += weight;
-            weights.put(weightKey, weight);
+            rarityWeights.put(rarityKey, weight);
         }
 
-        double truthWeight = 0;
-
-        if (blessings >= 100000) {
-            truthWeight = totalWeight / 50;
-        } else if (blessings >= 10000) {
-            truthWeight = totalWeight / 750;
-        } else if (blessings >= 1000) {
-            truthWeight = totalWeight / 10000;
-        }
-
-        weights.put("truth", truthWeight);
-        weights.put(newMaxWeightKey, newMaxWeight - truthWeight);
-
-        Map<String, Double> sortedWeights = weights.entrySet()
+        Map<String, Double> sortedWeights = rarityWeights.entrySet()
             .stream()
             .sorted(Map.Entry.comparingByValue())
             .collect(Collectors.toMap(
@@ -170,6 +125,21 @@ public final class BoarUtil implements Configured {
         return boarsObtained;
     }
 
+    private static boolean isRarityUnavailable(String rarityKey, long blessings) {
+        boolean isWeightless = RARITIES.get(rarityKey).getWeight() == 0;
+        boolean isCommonUnavailable = rarityKey.equals("common") && (TimeUtil.isHalloween() || TimeUtil.isChristmas());
+        boolean isHalloweenUnavailable = rarityKey.equals("halloween") && !TimeUtil.isHalloween();
+        boolean isChristmasUnavailable = rarityKey.equals("christmas") && !TimeUtil.isChristmas();
+        boolean isTruthUnavailable = rarityKey.equals("truth") && blessings < 1000;
+
+        return isWeightless || isCommonUnavailable || isHalloweenUnavailable || isChristmasUnavailable
+            || isTruthUnavailable;
+    }
+
+    public static double getAdjustedWeight(double originalWeight, double targetWeight, long luckMidpoint, long luck) {
+        return originalWeight + (targetWeight - originalWeight) * luck / (luck + luckMidpoint);
+    }
+
     public static String findValid(String rarityKey, boolean isSkyblockGuild) {
         RarityConfig rarityConfig = RARITIES.get(rarityKey);
 
@@ -194,6 +164,26 @@ public final class BoarUtil implements Configured {
         }
 
         return validBoars.get((int) (randBoar * validBoars.size()));
+    }
+
+    public static String getTransmuted(String rarityKey, boolean isSkyblockGuild, int numTransmute) {
+        if (numTransmute <= NUMS.getMaxTransmute()) {
+            return BoarUtil.findValid(rarityKey, isSkyblockGuild);
+        }
+
+        long entropicMidpoint = NUMS.getEntropicMidpoint();
+        double entropicFailWeight = getAdjustedWeight(NUMS.getEntropicFailWeight(),
+            NUMS.getEntropicFailTargetWeight(), entropicMidpoint, numTransmute);
+        double entropicSuccessWeight = getAdjustedWeight(NUMS.getEntropicSuccessWeight(),
+            NUMS.getEntropicSuccessTargetWeight(), entropicMidpoint, numTransmute);
+        double totalWeight = entropicFailWeight + entropicSuccessWeight;
+
+        double entropicRoll = Math.random() * totalWeight;
+        if (entropicRoll < entropicSuccessWeight) {
+            return BoarUtil.findValid("anomalous", isSkyblockGuild);
+        }
+
+        return BoarUtil.findValid(rarityKey, isSkyblockGuild);
     }
 
     public static String getPromptStr(String promptID) {

@@ -2,7 +2,8 @@
   "halloween": {
     "name": "Haunting",
     "emoji": "<:haunting:1430378325158793257>",
-    "weight": 825,
+    "weight": 8250,
+    "targetWeight": 100,
     "baseBucks": 20,
     "researcherNeed": true,
     "givesFirstBoar": true,
@@ -16,7 +17,8 @@
   "christmas": {
     "name": "Festive",
     "emoji": "<:festive:1275180577666105344>",
-    "weight": 825,
+    "weight": 8250,
+    "targetWeight": 100,
     "baseBucks": 20,
     "researcherNeed": true,
     "givesFirstBoar": true,
@@ -30,7 +32,6 @@
   "event": {
     "name": "Event",
     "emoji": "<:event:1308949257600110672>",
-    "weight": 0,
     "baseBucks": 20,
     "researcherNeed": true,
     "avgClones": 1000,
@@ -43,7 +44,8 @@
   "common": {
     "name": "Common",
     "emoji": "<:common:1248312117434650624>",
-    "weight": 825,
+    "weight": 8250,
+    "targetWeight": 100,
     "baseBucks": 1,
     "fromDaily": true,
     "researcherNeed": true,
@@ -59,7 +61,8 @@
   "uncommon": {
     "name": "Uncommon",
     "emoji": "<:uncommon:1248312144018014249>",
-    "weight": 100,
+    "weight": 1000,
+    "targetWeight": 3700,
     "baseBucks": 10,
     "fromDaily": true,
     "researcherNeed": true,
@@ -75,7 +78,8 @@
   "rare": {
     "name": "Rare",
     "emoji": "<:rare:1248314122127544350>",
-    "weight": 40,
+    "weight": 400,
+    "targetWeight": 2100,
     "baseBucks": 25,
     "fromDaily": true,
     "researcherNeed": true,
@@ -91,7 +95,8 @@
   "epic": {
     "name": "Epic",
     "emoji": "<:epic:1248314150283907186>",
-    "weight": 20,
+    "weight": 200,
+    "targetWeight": 1100,
     "baseBucks": 50,
     "fromDaily": true,
     "researcherNeed": true,
@@ -108,7 +113,8 @@
     "name": "Legendary",
     "pluralName": "Legendaries",
     "emoji": "<:legendary:1248314118302203925>",
-    "weight": 10,
+    "weight": 100,
+    "targetWeight": 600,
     "baseBucks": 100,
     "fromDaily": true,
     "researcherNeed": true,
@@ -124,7 +130,8 @@
   "mythic": {
     "name": "Mythic",
     "emoji": "<:mythic:1248314116964094063>",
-    "weight": 4,
+    "weight": 40,
+    "targetWeight": 350,
     "baseBucks": 250,
     "fromDaily": true,
     "researcherNeed": true,
@@ -140,7 +147,8 @@
   "divine": {
     "name": "Divine",
     "emoji": "<:divine:1248314116037279836>",
-    "weight": 1,
+    "weight": 10,
+    "targetWeight": 225,
     "baseBucks": 1000,
     "fromDaily": true,
     "researcherNeed": true,
@@ -156,8 +164,6 @@
   "immaculate": {
     "name": "Immaculate",
     "emoji": "<:immaculate:1248314115152281660>",
-    "weight": 0,
-    "baseBucks": 0,
     "researcherNeed": true,
     "givesFirstBoar": true,
     "showEdition": true,
@@ -168,11 +174,24 @@
       "supernova"
     ]
   },
+  "anomalous": {
+    "name": "Anomalous",
+    "pluralName": "Anomalies",
+    "emoji": "<:anomalous:1293343460878716929>",
+    "hidden": true,
+    "researcherNeed": true,
+    "givesFirstBoar": true,
+    "showEdition": true,
+    "boars": [
+      "buff"
+    ]
+  },
   "truth": {
     "name": "Celesticon",
     "emoji": "<:truth:1275180802799308912>",
-    "weight": 0,
-    "baseBucks": 0,
+    "weight": 1,
+    "targetWeight": 100,
+    "blessingMidpoint": 100000,
     "hidden": true,
     "researcherNeed": true,
     "givesFirstBoar": true,
@@ -184,8 +203,6 @@
   "special": {
     "name": "Special",
     "emoji": "<:special:1248314113260519514>",
-    "weight": 0,
-    "baseBucks": 0,
     "hidden": true,
     "showEdition": true,
     "boars": [

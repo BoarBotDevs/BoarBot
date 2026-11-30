@@ -320,7 +320,8 @@ class MegaMenuActionHandler implements Configured {
         }
 
         String nextRarityID = BoarUtil.getNextRarityKey(this.curRarityKey);
-        newBoarIDs.add(BoarUtil.findValid(nextRarityID, this.interactive.isSkyblockGuild()));
+        newBoarIDs.add(BoarUtil.getTransmuted(nextRarityID, this.interactive.isSkyblockGuild(),
+            this.interactive.numTransmute));
 
         boarUser.boarQuery().removeBoar(this.curBoarEntry.getKey(), connection);
         boarUser.boarQuery().addBoars(
@@ -343,30 +344,31 @@ class MegaMenuActionHandler implements Configured {
             try {
                 String newBoarName = BOARS.get(newBoarIDs.getFirst()).getName();
                 String newBoarRarityKey = BoarUtil.findRarityKey(newBoarIDs.getFirst());
+                boolean isAnomalous = newBoarRarityKey.equals("anomalous");
 
                 this.interactive.mustBeExact = true;
                 this.interactive.boarPage = newBoarName;
 
-                String overlayStr = STRS.getCompTransmuteSuccess().formatted(
-                    "<>" + this.curRarityKey + "<>" + boarName,
-                    "<>" + newBoarRarityKey + "<>" + newBoarName
-                );
-
-                this.interactive.acknowledgeImageGen = new OverlayImageGenerator(null, overlayStr);
+                String overlayStr = isAnomalous
+                    ? STRS.getCompTransmuteEntropic().formatted(
+                        "<>" + newBoarRarityKey + "<>" + newBoarName)
+                    : STRS.getCompTransmuteSuccess().formatted("<>" + this.curRarityKey + "<>" + boarName,
+                        "<>" + newBoarRarityKey + "<>" + newBoarName);
+                String itemTitle = isAnomalous
+                    ? STRS.getCompTransmuteEntropicTitle()
+                    : STRS.getCompTransmuteTitle();
 
                 if (newBoarIDs.size() > 1) {
                     String firstBoarID = CONFIG.getMainConfig().getFirstBoarID();
                     String firstBoarName = BOARS.get(firstBoarID).getName();
                     String firstRarityKey = BoarUtil.findRarityKey(firstBoarID);
 
-                    this.interactive.acknowledgeImageGen = new OverlayImageGenerator(
-                        null, STRS.getCompTransmuteFirst().formatted("<>" + firstRarityKey + "<>" + firstBoarName)
-                    );
+                    overlayStr += STRS.getCompTransmuteFirst().formatted("<>" + firstRarityKey + "<>" + firstBoarName);
                 }
 
-                this.sendBoarItemInteractive(
-                    newBoarIDs, bucksGotten, editions, firstBoarIDs, STRS.getCompTransmuteTitle()
-                );
+                this.interactive.acknowledgeImageGen = new OverlayImageGenerator(null, overlayStr);
+
+                this.sendBoarItemInteractive(newBoarIDs, bucksGotten, editions, firstBoarIDs, itemTitle);
 
                 Log.debug(this.user, this.getClass(), "Sent ItemInteractive");
             } catch (RuntimeException exception) {

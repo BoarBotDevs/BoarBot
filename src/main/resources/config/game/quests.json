@@ -104,8 +104,8 @@
     ]
   },
   "cloneBoars": {
-    "description": "Clone <>green<>%s<>font<> boar",
-    "descriptionAlt": "Clone <>green<>%s<>font<> boars",
+    "description": "Clone <>green<>%s<>font<> Boar",
+    "descriptionAlt": "Clone <>green<>%s<>font<> Boars",
     "questVals": [
       {
         "requirement": "1",
