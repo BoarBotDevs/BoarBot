@@ -118,7 +118,7 @@ public class HelpImageGenerator extends ImageGenerator {
                 rarityBoarAmounts.get("mythic"),
                 rarityBoarAmounts.get("divine"),
                 rarityBoarAmounts.get("immaculate"),
-                rarityBoarAmounts.get("entropic"),
+                rarityBoarAmounts.get("anomalous"),
                 rarityBoarAmounts.get("truth"),
                 rarityBoarAmounts.get("special")
             );

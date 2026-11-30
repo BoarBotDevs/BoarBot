@@ -40,6 +40,16 @@ public class BoarQueries implements Configured {
         }
         this.boarUser.setFirstDaily(false);
 
+        boolean duplicateRandomBoar = (obtainType.equals("DAILY") || obtainType.equals("GIFT"))
+            && this.getBoarAmount("lucky", connection) > 0 && Math.random() < NUMS.getBoarDuplicateChance();
+
+        if (duplicateRandomBoar) {
+            int duplicateBoarIndex = (int) (Math.random() * boarIDs.size());
+            String duplicateBoarID = boarIDs.get(duplicateBoarIndex);
+            boarIDs.add(duplicateBoarID);
+            Log.info(this.boarUser.getUser(), this.getClass(), "Duplicated %s".formatted(duplicateBoarID));
+        }
+
         int boarIndex = -1;
         for (String boarID : boarIDs) {
             boarIndex++;

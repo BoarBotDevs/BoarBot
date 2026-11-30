@@ -31,7 +31,12 @@ public class NumberConfig {
     private int maxQuestBless = 0;
     private int maxUniqueBless = 0;
     private int maxOtherBless = 0;
-    private int rarityIncreaseConst = 0;
+    private int entropicMidpoint = 0;
+    private double entropicFailWeight = 0;
+    private double entropicFailTargetWeight = 0;
+    private double entropicSuccessWeight = 0;
+    private double entropicSuccessTargetWeight = 0;
+    private double boarDuplicateChance = 0;
     private int miracleIncreaseMax = 0;
     private long buyPriceStart = 0;
     private long buyPriceMinimum = 0;

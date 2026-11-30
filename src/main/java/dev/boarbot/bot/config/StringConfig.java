@@ -95,8 +95,10 @@ public class StringConfig {
     private String compBoarFilterBlocked = "";
     private String compTransmuteConfirm = "";
     private String compTransmuteSuccess = "";
+    private String compTransmuteEntropic = "";
     private String compTransmuteFirst = "";
     private String compTransmuteTitle = "";
+    private String compTransmuteEntropicTitle = "";
     private String compAmountLabel = "";
     private String compOldestLabel = "";
     private String compNewestLabel = "";

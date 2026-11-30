@@ -20,6 +20,8 @@ public class RarityConfig {
     private String pluralName;
     private String emoji = "";
     private double weight = 0;
+    private double targetWeight = 1;
+    private long blessingMidpoint = 5000;
     private long baseBucks = 0;
     private boolean fromDaily = false;
     private int chargesNeeded = 0;

@@ -92,7 +92,14 @@ An event that occurs roughly every two hours that gives users powerups, but only
 </div>
 
 ### Boar Blessings
-The more you have of these, the more likely you'll be to get more and rarer boars. See the formula used <a href="https://www.desmos.com/calculator/74inrkixxa">here</a>.
+The more you have of these, the more likely you'll be to get more and rarer boars. Here is the formula for calculating weight based on a player's blessings:
+
+$$f(x) = w + (t - w) \cdot \frac{b}{b + h}, \quad b \ge 0$$
+
+- $b$: original weight
+- $t$: target weight
+- $h$: halfway point (blessings needed to be halfway from $b$ to $T$)
+- $b$: blessings
 
 ### Powerup - Transmutation Charges
 Used to upgrade a boar to a random boar of the next highest rarity. You can see what rarity of boar you can upgrade in the Powerups view of your collection under "Transmutation Cell".
